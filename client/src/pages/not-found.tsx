@@ -1,21 +1,34 @@
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { MapPin, Zap, ArrowLeft, Home } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
+    <div className="container mx-auto flex min-h-[60vh] flex-col items-center justify-center px-4 py-16">
+      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
+        <MapPin className="h-10 w-10 text-primary" />
+      </div>
+      <h1 className="mt-6 font-display text-4xl font-bold" data-testid="text-404-title">
+        Page Not Found
+      </h1>
+      <p className="mt-4 max-w-md text-center text-muted-foreground">
+        Looks like you've taken a wrong turn. The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+        <Link href="/">
+          <Button size="lg" className="gap-2" data-testid="button-go-home">
+            <Home className="h-5 w-5" />
+            Go to Home
+          </Button>
+        </Link>
+        <Link href="/book">
+          <Button size="lg" variant="outline" className="gap-2" data-testid="button-book-service">
+            <Zap className="h-5 w-5" />
+            Book a Service
+          </Button>
+        </Link>
+      </div>
     </div>
   );
 }
